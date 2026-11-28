@@ -120,6 +120,11 @@ with `npm run start:pm2`.
 
 ## API endpoints
 
+Open [Swagger UI](http://localhost:3001/docs/) to browse the API and send
+requests to the running backend. The [OpenAPI document](http://localhost:3001/openapi.json)
+can also be imported into API clients. Sending either configuration `PUT`
+request from Swagger UI updates the running backend's stop configuration.
+
 ### Traffic data
 
 | Endpoint | Response |
