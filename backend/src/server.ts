@@ -7,11 +7,13 @@ import {
 import cors from 'cors';
 import dotenv from 'dotenv';
 import pino from 'pino';
+import swaggerUi from 'swagger-ui-express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import type { TrafficApiResponse, StopConfiguration } from './types/index.js';
 import { StopService } from './services/StopService.js';
+import { openApiDocument } from './openapi.js';
 
 dotenv.config();
 
@@ -62,6 +64,15 @@ app.use(
     methods: ['GET', 'PUT', 'OPTIONS'],
     allowedHeaders: ['Content-Type'],
   })
+);
+
+app.get('/openapi.json', (_req, res) => {
+  res.json(openApiDocument);
+});
+app.use(
+  '/docs',
+  swaggerUi.serve,
+  swaggerUi.setup(undefined, { swaggerOptions: { url: '../openapi.json' } })
 );
 
 const CONFIG_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/config.json');
